@@ -1,0 +1,119 @@
+/* ============================================================
+   MOTION BACKGROUND — Blobs animés + particules dorées
+   Thème sombre luxury (navy/violet/or)
+   ============================================================ */
+
+/* --- Canvas overlay for particles --- */
+#motion-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Animated gradient blobs --- */
+.motion-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.motion-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    will-change: transform;
+    animation: blobDrift var(--blob-duration, 20s) ease-in-out infinite alternate;
+}
+
+/* Blob violet principal */
+.motion-blob--violet {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(118, 75, 162, 0.5) 0%, transparent 70%);
+    top: -10%;
+    left: -5%;
+    --blob-duration: 22s;
+    animation-delay: 0s;
+}
+
+/* Blob indigo */
+.motion-blob--indigo {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.4) 0%, transparent 70%);
+    top: 20%;
+    right: -8%;
+    --blob-duration: 18s;
+    animation-delay: -5s;
+}
+
+/* Blob or / doré */
+.motion-blob--gold {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201, 168, 76, 0.25) 0%, transparent 70%);
+    bottom: -5%;
+    left: 30%;
+    --blob-duration: 25s;
+    animation-delay: -10s;
+}
+
+/* Blob rose subtil */
+.motion-blob--rose {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(190, 120, 180, 0.2) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    --blob-duration: 20s;
+    animation-delay: -7s;
+}
+
+@keyframes blobDrift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    25%  { transform: translate3d(40px, -30px, 0) scale(1.08); }
+    50%  { transform: translate3d(-20px, 40px, 0) scale(0.95); }
+    75%  { transform: translate3d(30px, 20px, 0) scale(1.05); }
+    100% { transform: translate3d(-30px, -20px, 0) scale(1); }
+}
+
+/* --- Grid pattern overlay (subtle) --- */
+.motion-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+}
+
+/* --- Vignette --- */
+.motion-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(11, 15, 26, 0.6) 100%);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .motion-blob--violet { width: 300px; height: 300px; }
+    .motion-blob--indigo { width: 250px; height: 250px; }
+    .motion-blob--gold { width: 200px; height: 200px; }
+    .motion-blob--rose { width: 150px; height: 150px; }
+    .motion-blob { filter: blur(60px); opacity: 0.3; }
+}
+
+@media (max-width: 480px) {
+    .motion-blob--violet { width: 200px; height: 200px; }
+    .motion-blob--indigo { width: 180px; height: 180px; }
+    .motion-blob--gold, .motion-blob--rose { display: none; }
+}
